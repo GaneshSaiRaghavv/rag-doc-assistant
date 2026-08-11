@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-doc-assistant"
+version = "0.1.0"
+description = "A CLI for retrieval-augmented generation over local Markdown docs, using TF-IDF retrieval and the Claude API for generation."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "Ganesh Sai Raghavv" }
+]
+dependencies = [
+    "anthropic>=0.40.0",
+    "scikit-learn>=1.4.0",
+    "numpy>=1.26.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4.0"]
+
+[project.urls]
+Homepage = "https://github.com/GaneshSaiRaghavv/rag-doc-assistant"
+Repository = "https://github.com/GaneshSaiRaghavv/rag-doc-assistant"
+Issues = "https://github.com/GaneshSaiRaghavv/rag-doc-assistant/issues"
+
+[project.scripts]
+ragcli = "ragcli.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ragcli*"]
